@@ -1,0 +1,211 @@
+/* ==================== */
+/*   NAVIGATION - V3    */
+/* ==================== */
+
+.Nav-3 {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  max-width: 1200px;
+  background: rgba(46, 125, 50, 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border-light);
+  border-radius: 30px;
+  padding: 0.8rem 2rem;
+  box-shadow: var(--shadow-xl);
+  z-index: 1000;
+  transition: all var(--transition-normal);
+}
+
+.Nav-3:hover {
+  background: rgba(76, 175, 80, 0.9);
+}
+
+.Nav-3 .nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.Nav-3 .nav-brand {
+  font-size: 1.3rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: 1px;
+}
+
+.Nav-3 .nav-links {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+.Nav-3 .nav-link {
+  position: relative;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+  padding: var(--spacing-sm) 0;
+  transition: all var(--transition-normal);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.Nav-3 .nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transition: width var(--transition-normal);
+}
+
+.Nav-3 .nav-link:hover {
+  color: #FFFFFF;
+}
+
+.Nav-3 .nav-link:hover::after {
+  width: 100%;
+}
+
+/* Dropdown Styles */
+.Nav-3 .nav-dropdown {
+  position: relative;
+}
+
+.Nav-3 .nav-dropbtn {
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  padding: var(--spacing-sm) 0;
+  transition: all var(--transition-normal);
+  position: relative;
+  font-size: 1rem;
+}
+
+.Nav-3 .nav-dropbtn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transition: width var(--transition-normal);
+}
+
+.Nav-3 .nav-dropbtn:hover {
+  color: #FFFFFF;
+}
+
+.Nav-3 .nav-dropbtn:hover::after {
+  width: 100%;
+}
+
+.Nav-3 .nav-dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: rgba(76, 175, 80, 0.95);
+  backdrop-filter: blur(10px);
+  min-width: 200px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  padding: var(--spacing-sm) 0;
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all var(--transition-normal);
+  border: 1px solid var(--color-border-light);
+}
+
+.Nav-3 .nav-dropdown:hover .nav-dropdown-content {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.Nav-3 .nav-dropdown-content a {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: var(--color-text-primary);
+  transition: all var(--transition-fast);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.Nav-3 .nav-dropdown-content a:hover {
+  background: rgba(200, 230, 201, 0.2);
+  color: #FFFFFF;
+  padding-left: 2rem;
+}
+
+/* Hamburger Menu */
+.Nav-3 .nav-hamburger {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+}
+
+.Nav-3 .nav-hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--color-text-primary);
+  transition: all var(--transition-normal);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .Nav-3 {
+    padding: 0.8rem 1.5rem;
+  }
+  
+  .Nav-3 .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 5%;
+    width: 90%;
+    background: rgba(46, 125, 50, 0.95);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
+    padding: 1rem 0;
+    border-radius: 0 0 50px 50px;
+    box-shadow: var(--shadow-xl);
+    clip-path: circle(0% at 50% 0);
+    transition: clip-path 0.5s ease;
+    border: 1px solid var(--color-border-light);
+  }
+
+  .Nav-3 .nav-links.active {
+    clip-path: circle(150% at 50% 0);
+  }
+
+  .Nav-3 .nav-hamburger {
+    display: flex;
+  }
+
+  .Nav-3 .nav-hamburger.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+    background: #FFFFFF;
+  }
+
+  .Nav-3 .nav-hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .Nav-3 .nav-hamburger.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+    background: #FFFFFF;
+  }
+}

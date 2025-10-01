@@ -1,0 +1,104 @@
+/* ==================== */
+/*      INTRO/HERO      */
+/* ==================== */
+
+.intro-3 {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+  overflow: hidden;
+}
+
+.intro-3 .content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+}
+
+.intro-3 h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-primary);
+}
+
+.intro-3 .subheading {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-text-tertiary);
+}
+
+.intro-3 p {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-xl);
+  color: var(--color-text-primary);
+}
+
+/* Tech stack */
+.intro-3 .tech-stack {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-2xl);
+}
+
+/* Scroll indicator */
+.intro-3 .scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 10;
+  opacity: 0.8;
+  transition: opacity var(--transition-normal);
+}
+
+.intro-3 .scroll-indicator span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.intro-3 .scroll-arrow {
+  width: 20px;
+  height: 20px;
+  margin: 0 auto;
+  border-right: 2px solid var(--color-primary-light);
+  border-bottom: 2px solid var(--color-primary-light);
+  transform: rotate(45deg);
+  animation: scrollBounce 2s infinite;
+}
+
+/* Animations */
+@keyframes scrollBounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0) rotate(45deg);
+  }
+  40% {
+    transform: translateY(-10px) rotate(45deg);
+  }
+  60% {
+    transform: translateY(-5px) rotate(45deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .intro-3 {
+    padding: var(--spacing-md);
+    min-height: 90vh;
+  }
+  
+  .intro-3 .glass-container {
+    padding: var(--spacing-lg);
+    margin-top: 4rem;
+  }
+}
